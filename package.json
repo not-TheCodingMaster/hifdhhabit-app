@@ -1,0 +1,13 @@
+{
+  "name": "hifdhhabit-app",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "stamp": "node stamp.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

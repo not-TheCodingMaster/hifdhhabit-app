@@ -1,0 +1,82 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0a2016);--ink:light-dark(#0b3320,#fbf3e1);--soft:light-dark(#47604f,#bccbbd);--line:light-dark(#8a9b8e,#6d8777);--tint:light-dark(#fbf3e1,#12301f);--tile:light-dark(#0f4229,#0d3a24);--btn:light-dark(#0f4229,#e3b04f);--btnh:light-dark(#1b5c3b,#f0c36b);--btnt:light-dark(#fff,#0b2417);--link:light-dark(#0f5a36,#e3b04f);--weak:light-dark(#b4481a,#f08a58)}
+*{box-sizing:border-box;min-width:0;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.5 Figtree,system-ui,sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1.1fr) minmax(0,1fr)}
+header{display:flex;align-items:center;gap:8px;padding:12px clamp(16px,4vw,56px);position:relative;font:600 20px/1 "Reem Kufi",Figtree,sans-serif}
+#where{margin-left:auto;font:400 15px/1 Figtree,sans-serif;color:var(--soft)}
+#bar{position:absolute;inset:auto 0 0;height:4px;background:var(--tint)}#bar i{display:block;height:100%;background:#dba544;transition:width .3s}
+main{overflow-y:auto;display:flex;flex-direction:column;padding:clamp(20px,4vh,44px) clamp(16px,4vw,56px) 0}
+section{flex:1 0 auto;width:100%;max-width:640px;padding-bottom:28px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.1 "Reem Kufi",Figtree,sans-serif;text-wrap:balance;outline:0}
+h2{font:600 18px/1.3 Figtree,sans-serif;margin-top:28px}
+h1+p,h2+p{margin-top:6px;color:var(--soft)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:48px;border-radius:8px;border:1.5px solid var(--line);background:none;padding:0 18px;font-weight:600;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.link{border:0;padding:0 4px;color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 16px}.tabs .link{margin-left:auto}
+[aria-pressed=true]{background:var(--btn);border-color:var(--btn);color:var(--btnt)}
+.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.grid button{padding:0;height:56px;font-size:19px}
+#find{width:100%;height:48px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px}
+#find::placeholder{color:var(--soft);opacity:1}
+#surahs{margin-top:8px}#none{margin-top:16px}
+#surahs label{display:flex;align-items:center;gap:12px;min-height:52px;border-bottom:1px solid light-dark(#dfe6df,#21412f);cursor:pointer}
+#surahs input{width:22px;height:22px;flex:none;accent-color:var(--btn)}
+#surahs small{margin-left:auto;color:var(--soft);font-size:15px;text-align:right}
+.cards{display:grid;gap:10px;margin-top:20px}
+.cards label{display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;padding:13px 16px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}
+.cards input{grid-row:span 2;width:22px;height:22px;accent-color:var(--btn)}.cards span{color:var(--soft);font-size:16px}
+.cards label:has(:checked){border-color:var(--btn);background:var(--tint)}.cards label:has(:focus-visible){outline:3px solid var(--link);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.chips [aria-pressed=true]{background:#a8410f;border-color:#a8410f;color:#fff}
+#marked{margin-top:14px;font-weight:600}#today .why{margin-top:18px;color:var(--soft);font-size:15px}.why button{min-height:44px;font-size:15px}
+.step{display:flex;align-items:center;gap:8px;margin-top:10px}.step button{width:56px;height:56px;padding:0;font-size:26px;line-height:1}
+.step output{min-width:150px;text-align:center;font:600 28px/1 "Reem Kufi",Figtree,sans-serif}button:disabled{opacity:.4;cursor:default}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:10px;max-width:480px}.days button{padding:0;height:56px;font-size:15px}
+#fit{margin-top:14px}#fit.over{color:var(--weak);font-weight:600}
+dl{margin:22px 0;border-top:1px solid var(--line)}dl div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+dt{color:var(--soft);font-size:15px}dd{margin:0;font-weight:600;grid-column:1}dl button{grid-area:1/2/span 2}
+#have button,#saved button,#alert button{min-height:44px}#alert{background:var(--tint);padding:8px 14px;border-radius:8px;margin-bottom:20px;max-width:640px}
+#account-body>*{margin-top:12px}#account-body>p{color:var(--soft)}#account-body form{display:flex;flex-wrap:wrap;gap:8px 10px;margin-top:20px}#account-body label{flex:1 0 100%;font-weight:600}
+#account-body form p{flex:1 0 100%;color:var(--soft)}#email,#link{flex:1 1 240px;height:52px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:0 14px}
+.main{background:var(--btn);border-color:var(--btn);color:var(--btnt)}.main:hover{background:var(--btnh)}#account-body b{color:var(--ink);overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;gap:10px}#account-note{margin-top:16px;font-weight:600}#account-note:empty{display:none}
+.pick{display:grid;gap:10px}.pick button{text-align:left;padding:14px 18px}.pick span{display:block;font-weight:400;color:var(--soft)}
+.soft{color:var(--soft);font-size:15px}#reset{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#other{margin-left:auto;font:600 16px/1 Figtree,sans-serif;color:var(--link);padding:16px 4px}
+#total{font-size:19px}.off{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#today h3{font:400 15px/1.4 Figtree,sans-serif;color:var(--soft);margin-top:18px}
+.part{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:center;padding:14px 18px;border-radius:8px;background:var(--tint);margin-top:8px;cursor:pointer}
+.part input{grid-row:span 2;width:28px;height:28px;accent-color:var(--btn)}.part:has(:focus-visible){outline:3px solid var(--link);outline-offset:2px}
+.part:has(:checked){opacity:.72}
+.part.extra{background:light-dark(#fbe6da,#3a2115)}
+.part b{font:600 21px/1.25 "Reem Kufi",Figtree,sans-serif}.part span{color:var(--soft)}
+#moved{margin-top:16px;padding:14px 18px;border-radius:8px;background:var(--tint)}#moved:empty{display:none}
+#finished{margin-top:16px;font-size:19px;font-weight:600}#finished:empty{display:none}
+#revised{color:var(--ink)}#meter{height:12px;border-radius:6px;background:var(--tint);margin-top:10px;overflow:hidden}#meter i{display:block;height:100%;background:light-dark(#0f4229,#e3b04f);transition:width .4s}
+#week{list-style:none;padding:0;margin:18px 0 10px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));max-width:460px;text-align:center;font-size:14px;color:var(--soft)}
+#week i{display:block;width:30px;height:30px;margin:0 auto 6px;border-radius:50%;border:2px solid var(--line)}
+#week .all i{background:light-dark(#0f4229,#e3b04f);border-color:light-dark(#0f4229,#e3b04f)}#week .some i{background:linear-gradient(0deg,light-dark(#0f4229,#e3b04f) 50%,#0000 50%);border-color:light-dark(#0f4229,#e3b04f)}
+#week .rest i{border-color:#0000;background:radial-gradient(var(--line) 3px,#0000 3.5px)}#week .now{color:var(--ink);font-weight:600}
+ol{list-style:none;padding:0;margin-top:8px}ol li{display:grid;grid-template-columns:104px minmax(0,1fr);gap:12px;padding:13px 0;border-bottom:1px solid light-dark(#dfe6df,#21412f)}
+ol li>b{font-size:16px}ol p+p{margin-top:4px}ol small{white-space:nowrap;font-size:15px;color:var(--soft)}ol .extra{color:var(--weak)}
+#further{margin:10px 0 18px}
+#nav{position:sticky;bottom:0;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px;padding:12px 0 max(16px,env(safe-area-inset-bottom));max-width:640px;border-top:1px solid light-dark(#dfe6df,#21412f)}
+#next{flex:1;background:var(--btn);border-color:var(--btn);color:var(--btnt)}#next:hover{background:var(--btnh)}
+#error{flex:1 0 100%;color:var(--weak);font-weight:600}#error:empty{display:none}
+#notice{background:var(--tint);padding:12px 14px;border-radius:8px;margin-bottom:20px;max-width:640px}
+aside{grid-area:1/2/span 2;background:var(--tile);color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;gap:12px}
+header{grid-area:1/1}main{grid-area:2/1}
+#flower{width:100%;max-width:600px;flex:0 1 auto;min-height:0;max-height:80vh}
+#flower path{transition:transform .4s,fill .3s,opacity .3s;stroke:var(--tile);stroke-width:2.5}#flower .bed{fill:#0003;stroke:#ffffff38;stroke-width:1}
+#flower text{fill:#fff;font:600 14px Figtree,sans-serif;text-anchor:middle;dominant-baseline:central}
+#flower #n{fill:#0b3320;font:600 58px "Reem Kufi",Figtree,sans-serif}#flower #u{fill:#0b3320;font-size:19px}
+#key{text-align:center;max-width:40ch}
+noscript{position:fixed;inset:0;background:var(--bg);padding:40px 20px}
+@media(max-width:860px){
+ body{display:block;height:auto}html{height:auto}header{position:sticky;top:0;background:var(--bg);z-index:1}header img{width:44px;height:44px}
+ main{overflow:visible;min-height:calc(100dvh - 68px)}section,#nav{max-width:none}
+ aside{display:none}body.done main{min-height:0}body.done aside{display:flex;padding:20px 16px}body.done #flower{max-width:380px}
+}
+@media(max-width:480px){.grid{grid-template-columns:repeat(5,minmax(0,1fr))}.tabs button{padding:0 14px}.tabs .link{padding:0 2px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

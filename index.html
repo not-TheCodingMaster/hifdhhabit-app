@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>HifdhHabit</title>
+<meta name="description" content="Set up your Quran revision with HifdhHabit.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Reem+Kufi:wght@600&display=swap">
+<script type="importmap">{"imports":{"./account.mjs":"./account.mjs?v=e890aa4f97","./app.mjs":"./app.mjs?v=40c51a079f","./merge.mjs":"./merge.mjs?v=7a8ca4c80b","./progress.mjs":"./progress.mjs?v=6eac70eeb7","./quran.mjs":"./quran.mjs?v=fe23583800","./schedule.mjs":"./schedule.mjs?v=e265e17f4e","./setup.mjs":"./setup.mjs?v=ddbc1e9b51"}}</script>
+<link rel="stylesheet" href="app.css?v=56573b995d">
+</head><body>
+<header>
+  <img src="../logo.png" alt="" width="52" height="52"><b>HifdhHabit</b>
+  <span id="where"></span><a id="other" hidden></a>
+  <div id="bar" aria-hidden="true"><i></i></div>
+</header>
+<main>
+  <p id="notice" role="status" hidden>This browser isn’t letting us save, so your setup and progress will be lost when you close this page.</p>
+  <p id="alert" role="status" hidden></p>
+
+  <section id="memorized">
+    <h1 tabindex="-1">What have you memorized?</h1>
+    <p>Choose whole juz, single surahs, or a mix of both.</p>
+    <p id="have">Already use HifdhHabit on another device? <button type="button" class="link" id="have-go">Sign in</button></p>
+    <div class="tabs" role="group" aria-label="Choose by">
+      <button type="button" id="by-juz" aria-pressed="true">By juz</button>
+      <button type="button" id="by-surah" aria-pressed="false">By surah</button>
+      <button type="button" id="all" class="link"></button>
+    </div>
+    <div id="juz" class="grid" role="group" aria-label="Juz"></div>
+    <div id="surah" hidden>
+      <input id="find" type="search" placeholder="Find a surah by name or number" aria-label="Find a surah by name or number" autocomplete="off">
+      <div id="surahs" role="group" aria-label="Surahs"></div>
+      <p id="none" hidden>No surah matches that. Try its number, from 1 to 114.</p>
+    </div>
+  </section>
+
+  <section id="strength" hidden>
+    <h1 tabindex="-1">How strong is your memorization?</h1>
+    <p>Think about all of it together. A rough answer is fine.</p>
+    <div class="cards" role="radiogroup" aria-label="Overall strength">
+      <label><input type="radio" name="strength" value="strong" id="st-strong"><b>Strong</b><span>I can recite most of it without looking</span></label>
+      <label><input type="radio" name="strength" value="fair" id="st-fair"><b>Fair</b><span>I make mistakes, but it comes back quickly</span></label>
+      <label><input type="radio" name="strength" value="weak" id="st-weak"><b>Weak</b><span>I need the mushaf for much of it</span></label>
+    </div>
+    <h2>Are any parts especially weak?</h2>
+    <p>This is everything you’ve memorized. Tap only the weak parts, and they’ll come up more often. You can leave this empty.</p>
+    <div id="weak" class="chips" role="group" aria-label="Weak portions"></div>
+    <p id="marked" role="status"></p>
+  </section>
+
+  <section id="time" hidden>
+    <h1 tabindex="-1">When can you revise?</h1>
+    <p>Pick what you can keep up on an ordinary day, not your best day.</p>
+    <h2 id="min-label">Time for each session</h2>
+    <div class="step" role="group" aria-labelledby="min-label">
+      <button type="button" id="less" aria-label="5 minutes less">−</button><output id="minutes"></output><button type="button" id="more" aria-label="5 minutes more">+</button>
+    </div>
+    <h2>Days you’ll revise</h2>
+    <div id="days" class="days" role="group" aria-label="Days you’ll revise"></div>
+  </section>
+
+  <section id="goals" hidden>
+    <h1 tabindex="-1">What are you aiming for?</h1>
+    <div class="cards" role="radiogroup" aria-label="Main goal">
+      <label><input type="radio" name="goal" value="maintain" id="g-maintain"><b>Keep it all strong</b><span>Everything in turn, with a little extra on weak parts</span></label>
+      <label><input type="radio" name="goal" value="strengthen" id="g-strengthen"><b>Fix my weak parts</b><span>A third of each session goes to weak parts</span></label>
+      <label><input type="radio" name="goal" value="rebuild" id="g-rebuild"><b>Come back after a break</b><span>Start with half sessions and build up over two weeks</span></label>
+    </div>
+    <h2 id="page-label">Pages for each session</h2>
+    <div class="step" role="group" aria-labelledby="page-label">
+      <button type="button" id="fewer" aria-label="1 page fewer">−</button><output id="pages"></output><button type="button" id="extra" aria-label="1 page more">+</button>
+    </div>
+    <p id="fit" role="status"></p>
+    <button type="button" id="suggest" class="link"></button>
+  </section>
+
+  <section id="plan" hidden>
+    <h1 tabindex="-1" id="day"></h1>
+    <p id="total"></p>
+    <p id="moved"></p>
+    <div id="today"></div>
+    <p id="finished" role="status"></p>
+    <h2>Your progress</h2>
+    <p id="revised"></p>
+    <div id="meter" aria-hidden="true"><i></i></div>
+    <ul id="week"></ul>
+    <p id="tally" class="soft"></p>
+    <h2>Coming up</h2>
+    <ol id="next-days"></ol>
+    <button type="button" id="further" class="link">Show more days</button>
+    <p id="round" class="soft"></p>
+  </section>
+
+  <section id="setup" hidden>
+    <h1 tabindex="-1">Your setup</h1>
+    <p>Change anything you like. Your plan updates from today, and you keep your place.</p>
+    <dl id="summary"></dl>
+    <p id="saved" class="soft"></p>
+    <div id="reset"></div>
+  </section>
+
+  <section id="account" hidden>
+    <h1 tabindex="-1" id="who"></h1>
+    <div id="account-body"></div>
+    <p id="account-note" role="status"></p>
+  </section>
+
+  <nav id="nav">
+    <p id="error" role="alert"></p>
+    <button type="button" id="back">Back</button><button type="button" id="next">Continue</button>
+  </nav>
+</main>
+<aside><svg id="flower" viewBox="-300 -300 600 600" role="img" aria-label="Your memorization, with one petal for each juz"></svg><p id="key"></p></aside>
+<script type="module" src="app.mjs?v=40c51a079f"></script>
+<noscript><p>HifdhHabit needs JavaScript to run. Turn it on in your browser settings, then reload.</p></noscript>
+</body></html>
